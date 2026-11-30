@@ -2,6 +2,7 @@ import os
 import numpy as np
 import matplotlib.pyplot as plt
 from minidot_concat import concat_minidot
+from plot_services import break_gaps
 from config import System
 
 
@@ -38,7 +39,7 @@ def minidot_plot():
             '  T (deg C)': t_col
             }
 
-        df = minidot_dict[folder].rename(columns=rename_dict)
+        df = break_gaps(minidot_dict[folder].rename(columns=rename_dict))
 
         df[do_col].plot(ax=axes[0, ax_col],
                         legend=True,
@@ -67,12 +68,13 @@ def minidot_plot():
         axes[0, 0].xaxis.label.set_visible(False)
         axes[0, 1].xaxis.label.set_visible(False)
 
+    plt.tight_layout()
+
     f_types = ['.svg', '.png', '.jpg']
     for f_type in f_types: 
-        figname = f'{System.GRAPH_PATH}/minidot_oct-22_fev-23{f_type}'
+        figname = f'{System.GRAPH_PATH}/minidot_oct-22_abr-23{f_type}'
         plt.savefig(figname, dpi=600)
-    
-    plt.tight_layout()
+
     plt.show()
  
 
