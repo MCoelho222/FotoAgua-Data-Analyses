@@ -19,12 +19,12 @@ def concat_minidot(save=False):
     ---------------------------------------------------------------"""
 
     minidot_dict = {}
-    for folder in os.listdir(System.DATAPATH):
+    for folder in sorted(os.listdir(System.DATAPATH)):
         minidot_df = pd.DataFrame(columns=col_names)
         minidot_df = minidot_df.set_index('Time (sec)')
         MINIDOT_PATH = os.path.join(System.DATAPATH, folder)
 
-        for f in os.listdir(MINIDOT_PATH):
+        for f in sorted(os.listdir(MINIDOT_PATH)):
             FILE_PATH = os.path.join(MINIDOT_PATH, f)
             df = pd.read_csv(FILE_PATH, skiprows=2, index_col=0)
             df.index = pd.to_datetime(df.index, unit='s') - pd.Timedelta(hours=3)
@@ -40,6 +40,7 @@ def concat_minidot(save=False):
             minidot_df =  pd.concat([minidot_df, df], axis=0)
             minidot_df = minidot_df.dropna(axis=1, how='all')
 
+        minidot_df = minidot_df.sort_index()
         minidot_df.index = minidot_df.index.rename('Datetime (local)')
 
         if save:

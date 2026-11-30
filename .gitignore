@@ -1,7 +1,10 @@
 venv/
 minidot_concat/*
+!minidot_concat/.gitkeep
 minidot_graphs/*
+!minidot_graphs/.gitkeep
 minidot_stats/*
-minidot_data/**/*.txt
+!minidot_stats/.gitkeep
 
 __pycache__/
+linkedin_posts/

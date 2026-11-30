@@ -111,7 +111,8 @@ def mwhitney_test(ts, alpha=0.05):
 
     ties_sets_sum = 0
     for tie_set in ties_index:
-        ties_sets_sum += len(tie_set) ^ 3 + len(tie_set)
+        t = len(tie_set)
+        ties_sets_sum += t ** 3 - t
     ties_term = ((n1 * n2 * ties_sets_sum)/(12 * (n1 + n2) * (n1 + n2 - 1)))
     
     varv = (n1 * n2 * (n1 + n2 + 1)) / 12

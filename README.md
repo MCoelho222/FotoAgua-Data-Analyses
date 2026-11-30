@@ -16,7 +16,7 @@ These code can:
 ## MiniDOT plot example
 
 <div style="text-align: center;">
-<img src=images/minidot_oct-22_fev-23.svg alt="Floating Photovoltaic Power Plant at Passaúna Reservoir"/>
+<img src=images/minidot_oct-22_abr-23.svg alt="miniDOT measurements, October 2022 to April 2023"/>
 </div>
 
 ## Hypothesis testing example
@@ -25,7 +25,7 @@ These code can:
 
 | Hypothesis | Surface | Bottom |
 |----------|----------|----------|
-|LR = PV1 | False (stat: -71.7, p-valor: 0.0) | False (stat: 163.3, p-valor: 0.0) |
+|LR = PV1 | False (stat: -71.7, p-valor: 0.0) | False (stat: 163.4, p-valor: 0.0) |
 |LR > PV1 | True | False |
 |LR < PV1 | False | True |
 
@@ -44,7 +44,7 @@ These code can:
 
 # First Steps
 
-In the root of the project you must create 4 folders and 4 sub-folders in the minidit_data folder
+The repository already includes these folders, with the miniDOT data from October 2022 to April 2023 in the minidot_data sub-folders
 
 1. **minidot_concat**
 2. **minidot_data**
