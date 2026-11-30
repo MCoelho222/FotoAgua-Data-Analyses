@@ -7,3 +7,4 @@ minidot_stats/*
 !minidot_stats/.gitkeep
 
 __pycache__/
+linkedin_posts/
